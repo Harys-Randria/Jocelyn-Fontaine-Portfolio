@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
+/* Le thème vient d'une classe sur <html> (next-themes), pas du media query OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens de marque : navy profond, accent bordeaux. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-navy: #0a0a1e;
+  --brand-plum: #1e0a1e;
+  --brand-bordeaux: #6b1d2a;
+
+  /* Thème clair */
+  --bg: #faf8f8;
+  --bg-veil: rgba(250, 248, 248, 0.72);
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border: rgba(20, 20, 43, 0.1);
+  --border-strong: rgba(20, 20, 43, 0.18);
+  --fg: #14142b;
+  --fg-muted: #55556e;
+  --fg-subtle: #7a7a92;
+  --accent: #8f2438;
+  --accent-hover: #6b1d2a;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(143, 36, 56, 0.09);
+  --glow-a: rgba(143, 36, 56, 0.16);
+  --glow-b: rgba(30, 10, 30, 0.08);
+  --shadow-card: 0 1px 2px rgba(20, 20, 43, 0.05), 0 8px 24px -12px rgba(20, 20, 43, 0.14);
+}
+
+.dark {
+  --bg: #0a0a1e;
+  --bg-veil: rgba(10, 10, 30, 0.72);
+  --surface: #10102a;
+  --surface-raised: #171736;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --fg: #f2f2f7;
+  --fg-muted: #a6a6c0;
+  --fg-subtle: #7d7d99;
+  --accent: #e0576f;
+  --accent-hover: #f07f92;
+  --accent-contrast: #14142b;
+  --accent-soft: rgba(224, 87, 111, 0.14);
+  --glow-a: rgba(107, 29, 42, 0.5);
+  --glow-b: rgba(30, 10, 30, 0.75);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.7);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-veil: var(--bg-veil);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border-subtle: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-soft: var(--accent-soft);
+  --color-glow-a: var(--glow-a);
+  --color-glow-b: var(--glow-b);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --shadow-card: var(--shadow-card);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-marquee: marquee 42s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Décale les ancres pour que le header sticky ne masque pas les titres. */
+    scroll-padding-top: 6rem;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Filet dégradé entre les sections. */
+  .rule-gradient {
+    background-image: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  }
+
+  /* Scroll-reveal : masqué au départ, animé à l'entrée dans le viewport. */
+  .reveal {
+    opacity: 0;
+  }
+
+  .reveal[data-visible="true"] {
+    animation: var(--animate-fade-up);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+    }
+  }
+
+  /* Seul JS retire le masquage : sans lui (impression, scripting: none), le
+     contenu doit rester visible. */
+  @media (scripting: none) {
+    .reveal {
+      opacity: 1;
+      animation: none;
+    }
+  }
+
+  @media print {
+    .reveal {
+      opacity: 1 !important;
+      animation: none !important;
+    }
+  }
+}
+
+/* Masque la scrollbar des pistes marquee. */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pause au survol pour laisser le temps de lire les noms. */
+.marquee-track {
+  animation: var(--animate-marquee);
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
 }
