@@ -21,7 +21,7 @@ export function ThemeToggle({ labels }: { labels: Dictionary["theme"] }) {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={mounted ? (isDark ? labels.light : labels.dark) : labels.toggle}
       title={labels.toggle}
-      className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-surface text-fg-muted transition hover:border-border-strong hover:text-accent"
+      className="inline-flex size-9 cursor-pointer items-center justify-center rounded-btn border border-border-subtle glass text-fg-muted transition hover:border-border-strong hover:text-accent"
     >
       {mounted ? (
         isDark ? (

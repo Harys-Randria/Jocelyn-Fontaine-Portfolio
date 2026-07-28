@@ -20,7 +20,7 @@ export default function NotFound() {
         <p className="text-fg-muted">{dict.notFound.description}</p>
         <Link
           href="/"
-          className="mt-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast"
+          className="btn-primary mt-2 rounded-btn px-5 py-2.5 text-sm font-semibold"
         >
           {dict.nav.backHome}
         </Link>

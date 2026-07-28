@@ -18,7 +18,7 @@ export function ExperienceCard({
   const shown = compact ? highlights.slice(0, 3) : highlights;
 
   return (
-    <article className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-card transition duration-300 hover:border-accent/40 sm:p-7">
+    <article className="rounded-card border border-border-subtle glass p-6 shadow-card transition duration-300 hover:border-accent/40 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
           <h3 className="font-display text-xl font-semibold tracking-tight">{experience.client}</h3>
@@ -27,7 +27,7 @@ export function ExperienceCard({
 
         <div className="flex flex-wrap items-center gap-2">
           {experience.current && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-accent-strong">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
               {dict.experience.current}
             </span>

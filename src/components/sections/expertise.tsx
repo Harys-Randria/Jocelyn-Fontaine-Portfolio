@@ -18,9 +18,9 @@ export function Expertise({ locale, dict }: { locale: Locale; dict: Dictionary }
             key={area.id}
             delay={index * 90}
             as="article"
-            className="group flex flex-col rounded-2xl border border-border-subtle bg-surface p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40"
+            className="group flex flex-col rounded-card border border-border-subtle glass p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40"
           >
-            <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <span className="inline-flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent-strong">
               <svg
                 viewBox="0 0 24 24"
                 className="size-6"

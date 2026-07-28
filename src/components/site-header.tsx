@@ -96,7 +96,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
                   aria-current={activeSection === link.id ? "true" : undefined}
                   className={`rounded-full px-3 py-2 text-sm font-medium transition ${
                     activeSection === link.id
-                      ? "bg-accent-soft text-accent"
+                      ? "bg-accent-soft text-accent-strong"
                       : "text-fg-muted hover:text-fg"
                   }`}
                 >
@@ -110,7 +110,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
                 aria-current={basePath === "/cv" ? "page" : undefined}
                 className={`rounded-full px-3 py-2 text-sm font-medium transition ${
                   basePath === "/cv"
-                    ? "bg-accent-soft text-accent"
+                    ? "bg-accent-soft text-accent-strong"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >
@@ -130,7 +130,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? dict.nav.menuClose : dict.nav.menuOpen}
-            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-surface text-fg-muted transition hover:border-border-strong hover:text-accent lg:hidden"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-btn border border-border-subtle glass text-fg-muted transition hover:border-border-strong hover:text-accent lg:hidden"
           >
             <svg
               viewBox="0 0 24 24"

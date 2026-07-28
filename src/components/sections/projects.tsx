@@ -10,7 +10,7 @@ export async function Projects({ dict }: { dict: Dictionary }) {
   return (
     <Section id="projects" eyebrow="04" title={dict.projects.title} subtitle={dict.projects.subtitle}>
       {repositories.length === 0 ? (
-        <Reveal className="rounded-2xl border border-dashed border-border-strong bg-surface p-10 text-center">
+        <Reveal className="rounded-card border border-dashed border-border-strong glass p-10 text-center">
           <p className="text-sm text-fg-muted">{dict.projects.empty}</p>
           <a
             href={`https://github.com/${profile.githubUser}`}
@@ -30,7 +30,7 @@ export async function Projects({ dict }: { dict: Dictionary }) {
                 delay={(index % 3) * 80}
                 as="article"
                 // `relative` borne le lien étiré ci-dessous à cette carte.
-                className="relative flex flex-col rounded-2xl border border-border-subtle bg-surface p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40"
+                className="relative flex flex-col rounded-card border border-border-subtle glass p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40"
               >
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-display text-lg font-semibold tracking-tight">
@@ -41,7 +41,7 @@ export async function Projects({ dict }: { dict: Dictionary }) {
                       className="transition hover:text-accent"
                     >
                       {/* Étire le lien sur toute la carte. */}
-                      <span className="absolute inset-0 rounded-2xl" aria-hidden="true" />
+                      <span className="absolute inset-0 rounded-card" aria-hidden="true" />
                       {repo.name}
                     </a>
                   </h3>
@@ -61,7 +61,7 @@ export async function Projects({ dict }: { dict: Dictionary }) {
                     {repo.topics.slice(0, 4).map((topic) => (
                       <li
                         key={topic}
-                        className="rounded-md bg-accent-soft px-2 py-0.5 font-mono text-[11px] text-accent"
+                        className="rounded-md bg-accent-soft px-2 py-0.5 font-mono text-[11px] text-accent-strong"
                       >
                         {topic}
                       </li>

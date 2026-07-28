@@ -12,7 +12,7 @@ export function Skills({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <Reveal
             key={group.id}
             delay={(index % 2) * 80}
-            className="rounded-2xl border border-border-subtle bg-surface p-6 shadow-card"
+            className="rounded-card border border-border-subtle glass p-6 shadow-card"
           >
             <h3 className="font-display text-base font-semibold tracking-tight text-accent">
               {group.title[locale]}

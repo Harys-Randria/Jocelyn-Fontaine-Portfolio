@@ -12,7 +12,7 @@ export function LocaleSwitcher({ current, label }: { current: Locale; label: str
 
   return (
     <div
-      className="inline-flex items-center rounded-full border border-border-subtle bg-surface p-0.5"
+      className="inline-flex items-center rounded-full border border-border-subtle glass p-0.5"
       role="group"
       aria-label={label}
     >
@@ -27,7 +27,7 @@ export function LocaleSwitcher({ current, label }: { current: Locale; label: str
             aria-current={active ? "true" : undefined}
             className={`rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition ${
               active
-                ? "bg-accent text-accent-contrast"
+                ? "btn-primary"
                 : "text-fg-subtle hover:text-accent"
             }`}
           >

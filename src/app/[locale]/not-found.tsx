@@ -18,7 +18,7 @@ export default function LocaleNotFound() {
       <p className="mt-4 text-base text-fg-muted">{dict.notFound.description}</p>
       <Link
         href={localePath(defaultLocale, "/")}
-        className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast transition hover:bg-accent-hover"
+        className="btn-primary mt-8 inline-flex items-center gap-2 rounded-btn px-5 py-2.5 text-sm font-semibold transition"
       >
         {dict.nav.backHome}
       </Link>

@@ -3,48 +3,73 @@
 /* Le thème vient d'une classe sur <html> (next-themes), pas du media query OS. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Tokens de marque : navy profond, accent bordeaux. */
+/* Tokens de marque : navy profond, bleu cobalt, indigo, cyan. */
 :root {
-  --brand-navy: #0a0a1e;
-  --brand-plum: #1e0a1e;
-  --brand-bordeaux: #6b1d2a;
+  --brand-navy: #081b45;
+  --brand-blue: #215dff;
+  --brand-cobalt: #2f73ff;
+  --brand-indigo: #4e46ff;
+  --brand-sky: #67d0ff;
+  --brand-white: #ffffff;
 
   /* Thème clair */
-  --bg: #faf8f8;
-  --bg-veil: rgba(250, 248, 248, 0.72);
+  --bg: #f6f9ff;
+  --bg-veil: rgba(246, 249, 255, 0.72);
   --surface: #ffffff;
-  --surface-raised: #ffffff;
-  --border: rgba(20, 20, 43, 0.1);
-  --border-strong: rgba(20, 20, 43, 0.18);
-  --fg: #14142b;
-  --fg-muted: #55556e;
-  --fg-subtle: #7a7a92;
-  --accent: #8f2438;
-  --accent-hover: #6b1d2a;
+  --surface-raised: #fcfdff;
+  --border: rgba(13, 23, 45, 0.08);
+  --border-strong: rgba(13, 23, 45, 0.16);
+  --fg: #0d172d;
+  --fg-muted: #52607a;
+  /* Assombri par rapport au #7a8ba7 de la charte : celui-ci tombait à 3.4:1. */
+  --fg-subtle: #5f708c;
+  --accent: #215dff;
+  --accent-hover: #1848d9;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(143, 36, 56, 0.09);
-  --glow-a: rgba(143, 36, 56, 0.16);
-  --glow-b: rgba(30, 10, 30, 0.08);
-  --shadow-card: 0 1px 2px rgba(20, 20, 43, 0.05), 0 8px 24px -12px rgba(20, 20, 43, 0.14);
+  --accent-soft: rgba(33, 93, 255, 0.1);
+  /* Variante pour du texte posé sur `accent-soft`, où l'accent seul est trop clair. */
+  --accent-strong: #1848d9;
+  --glow-sky: rgba(103, 208, 255, 0.45);
+  --glow-indigo: rgba(78, 70, 255, 0.22);
+  --shadow-card: 0 12px 40px rgba(33, 93, 255, 0.12);
+  /* Titre en capitales de la bannière : blanc cassé en sombre, encre en clair. */
+  --fg-display: #0d172d;
+  --grid-line: rgba(13, 23, 45, 0.05);
+  /* Voile irisé de la bannière — les seuls tons chauds admis, très dilués. */
+  --iris-warm: rgba(255, 138, 76, 0.14);
+  --iris-teal: rgba(64, 214, 214, 0.14);
+  --ribbon-core: rgba(255, 255, 255, 0.85);
+  --ribbon-edge: rgba(103, 208, 255, 0.55);
+  /* Opacité des surfaces vitrées : discrète en clair, plus dense en sombre. */
+  --glass-opacity: 78%;
 }
 
 .dark {
-  --bg: #0a0a1e;
-  --bg-veil: rgba(10, 10, 30, 0.72);
-  --surface: #10102a;
-  --surface-raised: #171736;
-  --border: rgba(255, 255, 255, 0.09);
+  --bg: #081b45;
+  --bg-veil: rgba(8, 27, 69, 0.72);
+  --surface: #0f265a;
+  --surface-raised: #14316e;
+  --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.18);
-  --fg: #f2f2f7;
-  --fg-muted: #a6a6c0;
-  --fg-subtle: #7d7d99;
-  --accent: #e0576f;
-  --accent-hover: #f07f92;
-  --accent-contrast: #14142b;
-  --accent-soft: rgba(224, 87, 111, 0.14);
-  --glow-a: rgba(107, 29, 42, 0.5);
-  --glow-b: rgba(30, 10, 30, 0.75);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.7);
+  --fg: #f8fbff;
+  --fg-muted: #c8d7f6;
+  --fg-subtle: #90a9dd;
+  /* Éclairci par rapport au #4d7bff de la charte : celui-ci tombait à 3.9:1. */
+  --accent: #6b93ff;
+  --accent-hover: #77a3ff;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(107, 147, 255, 0.16);
+  --accent-strong: #8ab0ff;
+  --glow-sky: rgba(103, 208, 255, 0.3);
+  --glow-indigo: rgba(78, 70, 255, 0.38);
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --fg-display: #dfdfd8;
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --iris-warm: rgba(255, 150, 90, 0.2);
+  --iris-teal: rgba(80, 226, 226, 0.16);
+  --ribbon-core: rgba(232, 243, 255, 0.9);
+  --ribbon-edge: rgba(103, 208, 255, 0.7);
+  --glass-opacity: 72%;
 }
 
 @theme inline {
@@ -57,15 +82,28 @@
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-fg-subtle: var(--fg-subtle);
+  --color-fg-display: var(--fg-display);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-contrast: var(--accent-contrast);
   --color-accent-soft: var(--accent-soft);
-  --color-glow-a: var(--glow-a);
-  --color-glow-b: var(--glow-b);
+  --color-accent-strong: var(--accent-strong);
+  --color-glow-sky: var(--glow-sky);
+  --color-glow-indigo: var(--glow-indigo);
+
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-cobalt: var(--brand-cobalt);
+  --color-brand-indigo: var(--brand-indigo);
+  --color-brand-sky: var(--brand-sky);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-btn: 12px;
+  --radius-card: 20px;
+  --radius-input: 12px;
 
   --shadow-card: var(--shadow-card);
 
@@ -117,6 +155,11 @@
     color: var(--accent-contrast);
   }
 
+  /* L'accent sombre est trop clair pour du texte blanc : on inverse. */
+  .dark ::selection {
+    color: var(--brand-navy);
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -139,6 +182,68 @@
 }
 
 @layer components {
+  /* Dégradé signature, repris du hero. */
+  .brand-gradient {
+    background-image: linear-gradient(115deg, #081b45 0%, #1447b8 35%, #2c5cff 65%, #4e46ff 100%);
+  }
+
+  /* Le même dégradé appliqué au texte, pour les titres mis en avant. */
+  .brand-gradient-text {
+    background-image: linear-gradient(115deg, #1447b8 0%, #2c5cff 55%, #4e46ff 100%);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .dark .brand-gradient-text {
+    background-image: linear-gradient(115deg, #67d0ff 0%, #4d7bff 55%, #8f8bff 100%);
+  }
+
+  .btn-primary {
+    background-image: linear-gradient(135deg, #215dff, #4e46ff);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(33, 93, 255, 0.28);
+  }
+
+  .btn-primary:hover {
+    background-image: linear-gradient(135deg, #2f73ff, #5d5bff);
+  }
+
+  /* Halo cyan diffus, réservé au hero et aux CTA. */
+  .glow-radial {
+    background-image: radial-gradient(circle, var(--glow-sky), transparent 65%);
+  }
+
+  /* Trame quadrillée de la bannière, estompée vers la gauche. */
+  .grid-mesh {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 54px 54px;
+    -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 62%);
+    mask-image: linear-gradient(to left, #000 0%, transparent 62%);
+  }
+
+  /* Titres en capitales largement chassées, signature de la bannière. */
+  .display-caps {
+    color: var(--fg-display);
+    text-transform: uppercase;
+    letter-spacing: 0.075em;
+  }
+
+  /* Chip d'ancienneté « +16 ans ». */
+  .badge-years {
+    background-image: linear-gradient(135deg, #215dff, #4e46ff);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(33, 93, 255, 0.34);
+  }
+
+  /* Surface vitrée légère : translucide, floutée, jamais opaque à 100%. */
+  .glass {
+    background-color: color-mix(in srgb, var(--surface) var(--glass-opacity), transparent);
+    backdrop-filter: blur(14px);
+  }
+
   /* Filet dégradé entre les sections. */
   .rule-gradient {
     background-image: linear-gradient(90deg, transparent, var(--border-strong), transparent);

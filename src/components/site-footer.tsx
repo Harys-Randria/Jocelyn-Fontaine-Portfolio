@@ -41,7 +41,7 @@ export function SiteFooter({
                 rel="noopener noreferrer"
                 aria-label={link.label}
                 title={link.label}
-                className="inline-flex size-9 items-center justify-center rounded-full border border-border-subtle text-fg-muted transition hover:border-accent hover:text-accent"
+                className="inline-flex size-9 items-center justify-center rounded-btn border border-border-subtle text-fg-muted transition hover:border-accent hover:text-accent"
               >
                 <SocialIcon
                   id={link.id}

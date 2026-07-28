@@ -30,7 +30,8 @@ export const profile = {
     en: "Gaillac-Toulza (31550), France",
   } satisfies Localized,
   email: "jocelyn.fontaine@galiceau.fr",
-  avatar: "https://avatars.githubusercontent.com/u/39725225?v=4&s=400",
+  /** Servi depuis `public/`, donc optimisé par `next/image`. */
+  avatar: "/jocelyn-fontaine.png",
   githubUser: "galiceau",
   mediumFeed: "https://medium.joce.cloud/feed",
   yearsOfExperience: 16,
@@ -62,36 +63,57 @@ export const socialLinks: SocialLink[] = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/jocelynfontaine-cloud-aws-architect-security",
     primary: true,
+    logo: "/logos/linkedin.png",
   },
-  { id: "github", label: "GitHub", href: "https://github.com/galiceau", primary: true },
-  { id: "medium", label: "Medium", href: "https://medium.joce.cloud/", primary: true },
+  {
+    id: "github",
+    label: "GitHub",
+    href: "https://github.com/galiceau",
+    primary: true,
+    logo: "/logos/github.png",
+  },
+  {
+    id: "medium",
+    label: "Medium",
+    href: "https://medium.joce.cloud/",
+    primary: true,
+    logo: "/logos/medium.png",
+  },
   {
     id: "malt",
     label: "Malt",
     href: "https://www.malt.fr/profile/jocelynfontaine",
+    primary: true,
     logo: "/logos/malt.png",
   },
   {
     id: "collective",
     label: "Collective",
     href: "https://www.collective.work/profile/jocelyn-fontaine",
+    logo: "/logos/collective.png",
   },
 ];
 
-/** Noms du bandeau « Ils m'ont fait confiance » — courts et reconnaissables. */
-export const references: string[] = [
-  "Solvay",
-  "Cegid",
-  "Airbus",
-  "Monaco Government",
-  "Air France-KLM",
-  "Roche Diagnostics",
-  "AXA",
-  "Safran",
-  "BPiFrance",
-  "Vallourec",
-  "Smeg",
-  "Orange",
+export type Reference = {
+  name: string;
+  /** Fichier dans `public/logos/clients/` ; à défaut, le nom s'affiche en toutes lettres. */
+  logo?: string;
+};
+
+/** Bandeau « Ils m'ont fait confiance » — noms courts et reconnaissables. */
+export const references: Reference[] = [
+  { name: "Solvay" },
+  { name: "Cegid" },
+  { name: "Airbus" },
+  { name: "Monaco Government" },
+  { name: "Air France-KLM" },
+  { name: "Roche Diagnostics" },
+  { name: "AXA" },
+  { name: "Safran" },
+  { name: "BPiFrance" },
+  { name: "Vallourec" },
+  { name: "Smeg" },
+  { name: "Orange" },
 ];
 
 export const certifications: Localized<string>[] = [

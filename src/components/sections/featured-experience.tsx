@@ -29,7 +29,7 @@ export function FeaturedExperience({ locale, dict }: { locale: Locale; dict: Dic
       <Reveal className="mt-10 flex justify-center">
         <Link
           href={localePath(locale, "/cv")}
-          className="inline-flex items-center gap-2 rounded-full border border-border-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-2 rounded-btn border border-border-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent hover:text-accent"
         >
           {seeAll}
           <svg

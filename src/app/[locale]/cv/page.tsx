@@ -66,7 +66,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
           {certifications.map((certification) => (
             <li
               key={certification.en}
-              className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent"
+              className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-strong"
             >
               {certification[locale]}
             </li>
@@ -79,14 +79,14 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
             href={profile.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent hover:text-accent"
+            className="inline-flex items-center gap-2 rounded-btn border border-border-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent hover:text-accent"
           >
             <CalendarIcon />
             {dict.contact.book}
           </a>
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-full border border-border-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent hover:text-accent"
+            className="inline-flex items-center gap-2 rounded-btn border border-border-strong px-5 py-2.5 text-sm font-semibold text-fg transition hover:border-accent hover:text-accent"
           >
             {dict.hero.ctaContact}
           </a>
@@ -109,18 +109,18 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
           </h2>
         </Reveal>
 
-        <ul className="mt-8 space-y-px overflow-hidden rounded-2xl border border-border-subtle bg-border-subtle">
+        <ul className="mt-8 space-y-px overflow-hidden rounded-card border border-border-subtle bg-border-subtle">
           {education.map((entry, index) => (
             <li key={entry.id}>
               <Reveal
                 delay={Math.min(index, 5) * 50}
-                className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 bg-surface px-6 py-5"
+                className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 glass px-6 py-5"
               >
                 <div>
                   <p className="font-display text-base font-semibold">
                     {entry.school}
                     {entry.certification && (
-                      <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-accent">
+                      <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-accent-strong">
                         {dict.education.certification}
                       </span>
                     )}
@@ -176,7 +176,7 @@ export default async function CvPage({ params }: { params: Promise<{ locale: str
           {languages.map((language) => (
             <Reveal
               key={language.name.en}
-              className="flex items-baseline justify-between gap-4 rounded-xl border border-border-subtle bg-surface px-5 py-4"
+              className="flex items-baseline justify-between gap-4 rounded-xl border border-border-subtle glass px-5 py-4"
             >
               <dt className="font-display text-base font-semibold">{language.name[locale]}</dt>
               <dd className="text-sm text-fg-muted">{language.level[locale]}</dd>

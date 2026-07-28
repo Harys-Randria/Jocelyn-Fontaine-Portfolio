@@ -15,13 +15,13 @@ export function Contact({ locale, dict }: { locale: Locale; dict: Dictionary }) 
       centered
     >
       <Reveal className="mx-auto max-w-2xl">
-        <div className="rounded-2xl border border-border-subtle bg-surface p-8 shadow-card sm:p-10">
-          <div className="rounded-2xl border border-accent/30 bg-accent-soft p-6 text-center sm:p-8">
+        <div className="rounded-card border border-border-subtle glass p-8 shadow-card sm:p-10">
+          <div className="rounded-card border border-accent/30 bg-accent-soft p-6 text-center sm:p-8">
             <a
               href={profile.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3 text-base font-semibold text-accent-contrast transition hover:bg-accent-hover"
+              className="btn-primary inline-flex items-center gap-2.5 rounded-btn px-6 py-3 text-base font-semibold transition"
             >
               <CalendarIcon className="size-5" />
               {dict.contact.book}

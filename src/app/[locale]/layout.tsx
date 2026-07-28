@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -21,6 +21,12 @@ const inter = Inter({
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -102,7 +108,7 @@ export default async function LocaleLayout({
     <html
       lang={htmlLang[locale]}
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} h-full`}
     >
       <head>
         {/* Le scroll-reveal dépend de JS : sans JS, le contenu doit rester visible. */}
@@ -110,11 +116,13 @@ export default async function LocaleLayout({
           <style>{`.reveal{opacity:1 !important;animation:none !important}`}</style>
         </noscript>
       </head>
-      <body className="flex min-h-full flex-col font-sans">
+      {/* Les extensions navigateur posent leurs attributs sur <body> avant
+          l'hydratation ; `suppressHydrationWarning` ne descend pas depuis <html>. */}
+      <body suppressHydrationWarning className="flex min-h-full flex-col font-sans">
         <ThemeProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-contrast"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-btn focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-contrast"
           >
             {dict.nav.skipToContent}
           </a>

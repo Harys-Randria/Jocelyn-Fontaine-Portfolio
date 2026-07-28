@@ -18,7 +18,7 @@ export async function Blog({ locale, dict }: { locale: Locale; dict: Dictionary 
   return (
     <Section id="blog" eyebrow="05" title={dict.blog.title} subtitle={dict.blog.subtitle}>
       {articles.length === 0 ? (
-        <Reveal className="rounded-2xl border border-dashed border-border-strong bg-surface p-10 text-center">
+        <Reveal className="rounded-card border border-dashed border-border-strong glass p-10 text-center">
           <p className="text-sm text-fg-muted">
             {dict.blog.error}{" "}
             <a
@@ -39,7 +39,7 @@ export async function Blog({ locale, dict }: { locale: Locale; dict: Dictionary 
                 key={article.id}
                 delay={(index % 2) * 80}
                 as="article"
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40"
+                className="group relative flex flex-col overflow-hidden rounded-card border border-border-subtle glass shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40"
               >
                 {article.thumbnail && (
                   <div className="relative aspect-[16/9] overflow-hidden bg-bg">

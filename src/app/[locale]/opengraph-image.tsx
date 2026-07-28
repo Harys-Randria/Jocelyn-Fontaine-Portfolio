@@ -30,8 +30,8 @@ export default async function OpenGraphImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "linear-gradient(135deg, #0a0a1e 0%, #1e0a1e 55%, #3a1220 100%)",
-          color: "#f2f2f7",
+          background: "linear-gradient(115deg, #081B45 0%, #1447B8 35%, #2C5CFF 65%, #4E46FF 100%)",
+          color: "#F8FBFF",
           fontFamily: "sans-serif",
         }}
       >
@@ -41,7 +41,7 @@ export default async function OpenGraphImage({
               width: 14,
               height: 14,
               borderRadius: 999,
-              background: "#e0576f",
+              background: "#67D0FF",
             }}
           />
           <div
@@ -49,7 +49,7 @@ export default async function OpenGraphImage({
               fontSize: 24,
               letterSpacing: 6,
               textTransform: "uppercase",
-              color: "#a6a6c0",
+              color: "#C8D7F6",
             }}
           >
             {profile.brand}
@@ -60,7 +60,7 @@ export default async function OpenGraphImage({
           <div style={{ fontSize: 82, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 }}>
             {profile.name}
           </div>
-          <div style={{ marginTop: 18, fontSize: 40, fontWeight: 600, color: "#e0576f" }}>
+          <div style={{ marginTop: 18, fontSize: 40, fontWeight: 600, color: "#67D0FF" }}>
             {profile.role[locale]}
           </div>
           <div
@@ -68,7 +68,7 @@ export default async function OpenGraphImage({
               marginTop: 22,
               fontSize: 28,
               lineHeight: 1.4,
-              color: "#a6a6c0",
+              color: "#C8D7F6",
               maxWidth: 900,
             }}
           >
@@ -84,7 +84,7 @@ export default async function OpenGraphImage({
             borderTop: "1px solid rgba(255,255,255,0.14)",
             paddingTop: 28,
             fontSize: 24,
-            color: "#a6a6c0",
+            color: "#C8D7F6",
           }}
         >
           <div style={{ display: "flex" }}>joce.cloud</div>

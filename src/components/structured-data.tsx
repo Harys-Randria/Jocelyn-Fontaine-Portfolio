@@ -16,7 +16,8 @@ export function StructuredData({ locale }: { locale: Locale }) {
     jobTitle: profile.role[locale],
     description: profile.intro[locale],
     url: localeUrl(siteUrl, locale, "/"),
-    image: profile.avatar,
+    // schema.org attend une URL absolue, pas le chemin servi par `next/image`.
+    image: `${siteUrl}${profile.avatar}`,
     email: `mailto:${profile.email}`,
     address: {
       "@type": "PostalAddress",
