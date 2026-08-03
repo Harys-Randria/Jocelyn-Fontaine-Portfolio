@@ -2,7 +2,6 @@ import type { Localized } from "@/lib/i18n/config";
 
 export type ExpertiseArea = {
   id: string;
-  /** Path SVG inline, tracé sur une grille 24×24. */
   icon: string;
   title: Localized;
   summary: Localized;

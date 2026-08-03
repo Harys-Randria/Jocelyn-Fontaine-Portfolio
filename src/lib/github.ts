@@ -26,17 +26,10 @@ type GitHubRepo = {
   archived: boolean;
 };
 
-/** Dépôts d'infrastructure, sans intérêt en vitrine. */
 const HIDDEN_REPOS = new Set(["galiceau.github.io", "galiceau", "joce-cloud-next"]);
 
-/**
- * Dépôts publics, les plus étoilés d'abord. Appel côté serveur : le quota
- * anonyme est consommé une fois par heure pour tous, pas par navigateur.
- * `GITHUB_TOKEN` fait passer la limite de 60 à 5000 requêtes/h.
- */
 export async function getRepositories(limit = 6): Promise<Repository[]> {
   const token = process.env.GITHUB_TOKEN;
-
   try {
     const response = await fetch(
       `https://api.github.com/users/${profile.githubUser}/repos?per_page=100&sort=updated`,
@@ -49,14 +42,11 @@ export async function getRepositories(limit = 6): Promise<Repository[]> {
         next: { revalidate: 3600 },
       },
     );
-
     if (!response.ok) {
       console.error(`GitHub API responded with ${response.status}`);
       return [];
     }
-
     const repos = (await response.json()) as GitHubRepo[];
-
     return repos
       .filter((repo) => !repo.fork && !repo.archived && !HIDDEN_REPOS.has(repo.name))
       .sort(

@@ -29,7 +29,6 @@ export async function Projects({ dict }: { dict: Dictionary }) {
                 key={repo.id}
                 delay={(index % 3) * 80}
                 as="article"
-                // `relative` borne le lien étiré ci-dessous à cette carte.
                 className="relative flex flex-col rounded-card border border-border-subtle glass p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-accent/40"
               >
                 <div className="flex items-start justify-between gap-3">
@@ -40,7 +39,6 @@ export async function Projects({ dict }: { dict: Dictionary }) {
                       rel="noopener noreferrer"
                       className="transition hover:text-accent"
                     >
-                      {/* Étire le lien sur toute la carte. */}
                       <span className="absolute inset-0 rounded-card" aria-hidden="true" />
                       {repo.name}
                     </a>

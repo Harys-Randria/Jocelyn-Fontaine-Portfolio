@@ -25,7 +25,6 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <div className="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
           <Reveal>
-            {/* Rangée de piliers de la bannière, séparée par des filets. */}
             <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-fg-muted">
               {dict.hero.pillars.map((pillar, index) => (
                 <li key={pillar} className="flex items-center gap-4">

@@ -5,7 +5,6 @@ export type Experience = {
   client: string;
   role: Localized;
   period: Localized;
-  /** `YYYY-MM`, sert uniquement au tri — jamais affiché. */
   start: string;
   location?: string;
   freelance?: boolean;
@@ -13,11 +12,9 @@ export type Experience = {
   summary: Localized;
   highlights: Localized<string[]>;
   stack: string[];
-  /** Remonté sur la page d'accueil. */
   featured?: boolean;
 };
 
-/** Missions de 2004 à aujourd'hui, les plus récentes en premier. */
 export const experiences: Experience[] = [
   {
     id: "solvay",
@@ -1036,5 +1033,4 @@ export const experiences: Experience[] = [
 
 export const featuredExperiences = experiences.filter((experience) => experience.featured);
 
-/** Clients distincts — alimente la stat « N clients » du hero. */
 export const clientCount = new Set(experiences.map((experience) => experience.client)).size;

@@ -6,7 +6,6 @@ export function ExperienceCard({
   experience,
   locale,
   dict,
-  /** Tronque la liste à 3 points, pour garder la timeline lisible. */
   compact = false,
 }: {
   experience: Experience;

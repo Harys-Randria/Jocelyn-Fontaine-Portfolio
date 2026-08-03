@@ -9,8 +9,6 @@ export function ThemeToggle({ labels }: { labels: Dictionary["theme"] }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
-  // Le serveur ignore le thème du visiteur : l'icône n'est rendue qu'une fois
-  // côté client, sinon le markup ne correspondrait pas.
   useEffect(() => setMounted(true), []);
 
   const isDark = resolvedTheme === "dark";

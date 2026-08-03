@@ -4,7 +4,6 @@ import { references } from "@/content/profile";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 export function References({ dict }: { dict: Dictionary }) {
-  // Dupliqué une fois pour que le marquee boucle sans saut à -50%.
   const track = [...references, ...references];
 
   return (
@@ -14,7 +13,6 @@ export function References({ dict }: { dict: Dictionary }) {
       </p>
 
       <div className="marquee relative overflow-hidden">
-        {/* Fond dégradé sur les bords. */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-bg to-transparent sm:w-28"
@@ -24,7 +22,6 @@ export function References({ dict }: { dict: Dictionary }) {
           className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-bg to-transparent sm:w-28"
         />
 
-        {/* Tuiles arrondies, comme la colonne de logos de la bannière. */}
         <ul className="marquee-track flex w-max items-center gap-4 px-6 sm:gap-5">
           {track.map((reference, index) => (
             <li

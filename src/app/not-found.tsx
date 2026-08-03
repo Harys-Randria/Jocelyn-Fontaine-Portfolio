@@ -5,8 +5,6 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 
 import "./globals.css";
 
-// Filet de sécurité pour les requêtes qui n'atteignent jamais le segment
-// `[locale]`. Le layout racine ne rend rien, d'où le shell HTML complet ici.
 export default function NotFound() {
   const dict = getDictionary(defaultLocale);
 

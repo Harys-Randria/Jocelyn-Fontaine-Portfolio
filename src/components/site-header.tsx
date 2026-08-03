@@ -38,7 +38,6 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
     };
   }, [menuOpen]);
 
-  // Surligne la section visible à l'écran (page d'accueil uniquement).
   useEffect(() => {
     if (basePath !== "/") {
       setActiveSection(null);

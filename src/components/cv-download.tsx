@@ -3,7 +3,6 @@ import { cvFiles, profile } from "@/content/profile";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-/** Sert le PDF de la locale courante ; `download` impose un nom de fichier lisible. */
 export function CvDownload({
   locale,
   dict,

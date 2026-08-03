@@ -18,7 +18,6 @@ export function Timeline({ locale, dict }: { locale: Locale; dict: Dictionary })
       </Reveal>
 
       <ol className="relative mt-10 space-y-6 sm:space-y-8 sm:pl-10">
-        {/* Rail vertical, masqué sur petits écrans faute de place. */}
         <span
           aria-hidden="true"
           className="absolute left-[7px] top-2 hidden h-[calc(100%-1rem)] w-px bg-border-strong sm:block"

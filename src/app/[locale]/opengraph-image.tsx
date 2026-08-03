@@ -11,7 +11,6 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-/** Carte d'aperçu social, générée au build pour chaque locale. */
 export default async function OpenGraphImage({
   params,
 }: {

@@ -5,7 +5,6 @@ export type EducationEntry = {
   school: string;
   title: Localized;
   date: Localized;
-  /** Mis en avant sur la page parcours : certification, pas simple formation. */
   certification?: boolean;
 };
 

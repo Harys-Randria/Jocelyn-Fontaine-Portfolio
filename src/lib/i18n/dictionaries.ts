@@ -1,10 +1,5 @@
 import type { Locale } from "./config";
 
-/**
- * Le français fait référence : sa forme devient `Dictionary`, donc une clé
- * manquante dans une autre locale casse le build. Volontairement sans
- * `as const`, sinon les types littéraux imposeraient des chaînes identiques.
- */
 const fr = {
   meta: {
     homeTitle: "Jocelyn Fontaine — Cloud & AI Architect",
@@ -121,7 +116,6 @@ const fr = {
     description: "La page que vous cherchez n'existe pas ou a été déplacée.",
   },
 };
-
 const en: typeof fr = {
   meta: {
     homeTitle: "Jocelyn Fontaine — Cloud & AI Architect",
@@ -237,9 +231,7 @@ const en: typeof fr = {
     description: "The page you are looking for does not exist or has been moved.",
   },
 };
-
 export type Dictionary = typeof fr;
-
 const dictionaries: Record<Locale, Dictionary> = { fr, en };
 
 export function getDictionary(locale: Locale): Dictionary {

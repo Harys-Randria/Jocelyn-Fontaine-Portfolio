@@ -111,13 +111,10 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} h-full`}
     >
       <head>
-        {/* Le scroll-reveal dépend de JS : sans JS, le contenu doit rester visible. */}
         <noscript>
           <style>{`.reveal{opacity:1 !important;animation:none !important}`}</style>
         </noscript>
       </head>
-      {/* Les extensions navigateur posent leurs attributs sur <body> avant
-          l'hydratation ; `suppressHydrationWarning` ne descend pas depuis <html>. */}
       <body suppressHydrationWarning className="flex min-h-full flex-col font-sans">
         <ThemeProvider>
           <a
@@ -126,13 +123,10 @@ export default async function LocaleLayout({
           >
             {dict.nav.skipToContent}
           </a>
-
           <SiteHeader locale={locale} dict={dict} />
-
           <main id="main" className="flex-1">
             {children}
           </main>
-
           <SiteFooter locale={locale} dict={dict} year={new Date().getFullYear()} />
         </ThemeProvider>
       </body>

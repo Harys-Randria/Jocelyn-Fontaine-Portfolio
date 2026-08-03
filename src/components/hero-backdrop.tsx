@@ -1,4 +1,3 @@
-/** Étoile à quatre branches, motif récurrent de la bannière. */
 export function Sparkle({ className = "size-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -7,18 +6,12 @@ export function Sparkle({ className = "size-4" }: { className?: string }) {
   );
 }
 
-/**
- * Empilement décoratif du hero, repris de la bannière de marque : dégradé de
- * fond, ruban lumineux, voile irisé, trame quadrillée et étoiles.
- */
 export function HeroBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div className="brand-gradient absolute inset-0 opacity-[0.07] dark:opacity-[0.3]" />
-
       <div className="grid-mesh absolute inset-0" />
 
-      {/* Ruban : deux courbes fortement floutées, balayant la moitié gauche. */}
       <svg
         className="absolute -left-[10%] top-0 h-full w-[95%]"
         viewBox="0 0 1200 620"
@@ -39,7 +32,6 @@ export function HeroBackdrop() {
             <feGaussianBlur stdDeviation="52" />
           </filter>
         </defs>
-
         <path
           d="M-60 250 C 190 120 430 430 700 330 S 1080 130 1280 210 L1280 300 C 1060 230 820 400 660 405 S 240 300 -60 400 Z"
           fill="url(#ribbon-fill)"
@@ -52,8 +44,6 @@ export function HeroBackdrop() {
           opacity="0.5"
         />
       </svg>
-
-      {/* Voile irisé : les seules touches chaudes, quasi imperceptibles. */}
       <div
         className="absolute left-[14%] top-[18%] size-[26rem] rounded-full blur-[110px]"
         style={{ backgroundColor: "var(--iris-warm)" }}
@@ -62,11 +52,9 @@ export function HeroBackdrop() {
         className="absolute left-[4%] top-[42%] size-[20rem] rounded-full blur-[110px]"
         style={{ backgroundColor: "var(--iris-teal)" }}
       />
-
       <div className="glow-radial absolute -top-52 right-[8%] size-[44rem]" />
       <div className="absolute -bottom-56 -right-32 size-[32rem] rounded-full bg-glow-indigo blur-[130px]" />
 
-      {/* Étoiles disséminées, comme autour du badge de la bannière. */}
       <Sparkle className="absolute left-[46%] top-[16%] size-5 text-accent/45" />
       <Sparkle className="absolute right-[16%] top-[34%] size-3 text-accent/35" />
       <Sparkle className="absolute left-[62%] bottom-[22%] size-4 text-accent/30" />

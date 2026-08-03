@@ -30,7 +30,6 @@ export const profile = {
     en: "Gaillac-Toulza (31550), France",
   } satisfies Localized,
   email: "jocelyn.fontaine@galiceau.fr",
-  /** Servi depuis `public/`, donc optimisé par `next/image`. */
   avatar: "/jocelyn-fontaine.png",
   githubUser: "galiceau",
   mediumFeed: "https://medium.joce.cloud/feed",
@@ -38,22 +37,18 @@ export const profile = {
   bookingUrl: "https://calendar.app.google/Q2Apijp1DVEyr4QY6",
 } as const;
 
-/** Fichiers servis depuis `public/documents/`, un par locale. */
 export const cvFiles: Localized = {
   fr: "/documents/CV-Jocelyn-FONTAINE-FR.pdf",
   en: "/documents/CV-Jocelyn-FONTAINE-EN.pdf",
 };
 
-/** L'id pilote le logo affiché — voir `SocialIcon`. */
 export type SocialId = "linkedin" | "github" | "medium" | "malt" | "collective";
 
 export type SocialLink = {
   id: SocialId;
   label: string;
   href: string;
-  /** Affiché dans le hero ; les autres uniquement dans la section contact. */
   primary?: boolean;
-  /** Fichier dans `public/logos/`, qui remplace le glyphe intégré. */
   logo?: string;
 };
 
@@ -96,11 +91,9 @@ export const socialLinks: SocialLink[] = [
 
 export type Reference = {
   name: string;
-  /** Fichier dans `public/logos/clients/` ; à défaut, le nom s'affiche en toutes lettres. */
   logo?: string;
 };
 
-/** Bandeau « Ils m'ont fait confiance » — noms courts et reconnaissables. */
 export const references: Reference[] = [
   { name: "Solvay" },
   { name: "Cegid" },

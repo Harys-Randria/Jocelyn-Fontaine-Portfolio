@@ -4,8 +4,6 @@ import { defaultLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localePath } from "@/lib/i18n/routing";
 
-// `not-found.tsx` n'a pas accès aux params de route : on retombe sur la locale
-// par défaut, qui est aussi celle servie à la racine.
 export default function LocaleNotFound() {
   const dict = getDictionary(defaultLocale);
 
